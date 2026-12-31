@@ -25,6 +25,7 @@ export default function SumEsteShowcase({ title, description, badge, year, githu
   const mainPreviewRef = useRef<HTMLDivElement>(null);
   const thumbnailRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const screenshot = screenshots[active];
+  const visibleScreenshots = screenshots.slice(active, Math.min(active + 2, screenshots.length));
 
   useEffect(() => {
     mainPreviewRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
@@ -47,16 +48,19 @@ export default function SumEsteShowcase({ title, description, badge, year, githu
         </div>
 
         <div className="order-1 w-full max-w-[min(52vw,780px)] self-center lg:order-1 lg:pr-4">
-          <div ref={mainPreviewRef} className="sumeste-screenshot-scroll max-h-[64vh] overflow-y-auto overscroll-contain scroll-smooth">
+          <div ref={mainPreviewRef} data-lenis-prevent className="sumeste-screenshot-scroll pointer-events-auto max-h-[64vh] overflow-y-auto overscroll-contain scroll-smooth touch-pan-y">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
-                key={screenshot.number}
+                key={`${screenshot.number}-${visibleScreenshots.length}`}
                 initial={{ opacity: 0, y: 28, scale: 0.985 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -18, scale: 0.985 }}
                 transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-3"
               >
-                <Image src={screenshot.src} alt={`SumEste Portal user manual screenshot ${screenshot.number}`} width={1910} height={872} priority={active === 0} loading={active === 0 ? 'eager' : 'lazy'} className="h-auto w-full object-cover" />
+                {visibleScreenshots.map((item, index) => (
+                  <Image key={item.number} src={item.src} alt={`SumEste Portal user manual screenshot ${item.number}`} width={1910} height={872} priority={active === 0 && index === 0} loading={active === 0 && index === 0 ? 'eager' : 'lazy'} className="block h-auto w-full object-cover" />
+                ))}
               </motion.div>
             </AnimatePresence>
           </div>
