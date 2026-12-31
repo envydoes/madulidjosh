@@ -38,8 +38,8 @@ export default async function ProjectPage({ params }: Props) {
           <Link href="/#projects" className={isSumEste ? 'absolute left-5 top-4 z-30 inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[0.2em] text-white/80 hover:text-white sm:left-8' : 'inline-flex min-h-11 items-center text-sm text-black/60 hover:text-black'}>← Back to projects</Link>
           {isSumEste ? (
             <section className="relative min-h-screen overflow-hidden bg-[#061334] text-white">
-              <Image src="/images/projects/sumeste-portal/sumeste-team-hd.jpg" alt="Four SumEste Portal project members holding their user manuals" fill priority className="object-cover opacity-55" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#061334]/95 via-[#061334]/65 to-[#061334]/25" />
+              <Image src="/images/projects/sumeste-portal/sumeste-team-4k.jpg" alt="Four SumEste Portal project members holding their user manuals" fill priority className="object-cover opacity-70" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#061334]/75 via-[#061334]/40 to-[#061334]/15" />
               <div className="relative z-10 grid min-h-screen items-center gap-12 px-6 pb-12 pt-24 sm:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:px-16 lg:pb-16 lg:pt-16">
                 <div className="order-2 max-w-xl self-center lg:order-2">
                   <p className="text-xs uppercase tracking-[0.25em] text-emerald-300">{project.badge} · {project.year}</p>
@@ -50,12 +50,16 @@ export default async function ProjectPage({ params }: Props) {
                     <span className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-5 py-2.5 text-sm text-white/60">Live demo offline</span>
                   </div>
                 </div>
-                <div className="relative order-1 w-full max-w-[min(52vw,780px)] self-center lg:order-1 lg:pr-4">
-                  <div className="overflow-hidden rounded-2xl border border-white/30 bg-white/10 p-2 shadow-2xl backdrop-blur-sm">
-                    <Image src="/images/projects/sumeste-portal/manual-01.png" alt="SumEste Portal landing page from the user manual" width={1910} height={872} className="h-auto w-full rounded-xl object-cover" />
+                <div className="order-1 w-full max-w-[min(52vw,780px)] self-center lg:order-1 lg:pr-4">
+                  <div className="max-h-[64vh] overflow-y-auto rounded-2xl border border-white/30 bg-white/10 p-2 shadow-2xl backdrop-blur-sm">
+                    {Array.from({ length: 54 }, (_, index) => index + 1).map((number) => (
+                      <figure key={number} id={`manual-${number}`} className="mb-3 scroll-mt-8 last:mb-0">
+                        <Image src={`/images/projects/sumeste-portal/manual-${String(number).padStart(2, '0')}.png`} alt={`SumEste Portal user manual screenshot ${number}`} width={1910} height={872} loading={number === 1 ? 'eager' : 'lazy'} className="h-auto w-full rounded-xl object-cover" />
+                      </figure>
+                    ))}
                   </div>
-                  <div className="mt-3 grid max-h-24 grid-cols-4 gap-2 overflow-y-auto lg:absolute lg:right-[-5.5rem] lg:top-1/2 lg:z-20 lg:mt-0 lg:max-h-[72vh] lg:w-16 lg:-translate-y-1/2 lg:grid-cols-1 lg:gap-3 lg:pr-1">
-                    {Array.from({ length: 54 }, (_, index) => index + 1).map((number) => <a key={number} href={`/images/projects/sumeste-portal/manual-${String(number).padStart(2, '0')}.png`} target="_blank" rel="noopener noreferrer" className="block opacity-75 transition hover:opacity-100"><Image src={`/images/projects/sumeste-portal/manual-${String(number).padStart(2, '0')}.png`} alt={`SumEste Portal user manual screenshot ${number}`} width={1910} height={872} loading="lazy" className="aspect-video rounded-sm border border-white/30 object-cover" /></a>)}
+                  <div className="mt-3 grid max-h-24 grid-cols-4 gap-2 overflow-y-auto lg:absolute lg:right-6 lg:top-1/2 lg:z-20 lg:mt-0 lg:max-h-[72vh] lg:w-16 lg:-translate-y-1/2 lg:grid-cols-1 lg:gap-3 lg:pr-1">
+                    {Array.from({ length: 54 }, (_, index) => index + 1).map((number) => <a key={number} href={`#manual-${number}`} className="block opacity-75 transition hover:opacity-100"><Image src={`/images/projects/sumeste-portal/manual-${String(number).padStart(2, '0')}.png`} alt={`Jump to SumEste Portal user manual screenshot ${number}`} width={1910} height={872} loading="lazy" className="aspect-video rounded-sm border border-white/30 object-cover" /></a>)}
                   </div>
                 </div>
               </div>
