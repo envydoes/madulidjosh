@@ -14,6 +14,15 @@
 
 :root { color-scheme: light; }
 
+.sumeste-screenshot-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sumeste-screenshot-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 html[data-theme='dark'] {
   --background: #111416;
   --foreground: #f5f5f5;
