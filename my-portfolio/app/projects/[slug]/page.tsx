@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import ProjectImage from '@/components/ProjectImage';
 import ProjectLinks from '@/components/ProjectLinks';
 import ProjectGallery from '@/components/ProjectGallery';
+import SumEsteShowcase from '@/components/SumEsteShowcase';
 import { projectScreenshots } from '@/lib/projectScreenshots';
 import { projects } from '@/lib/data';
 
@@ -36,8 +37,9 @@ export default async function ProjectPage({ params }: Props) {
       <main id="main-content" className={isSumEste ? 'min-h-screen bg-[#061334] text-white' : 'bg-white px-5 pb-20 pt-28 text-black sm:px-6 md:px-16 md:pt-36'}>
         <article className={isSumEste ? 'relative' : 'mx-auto max-w-6xl'}>
           <Link href="/#projects" className={isSumEste ? 'absolute left-5 top-4 z-30 inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[0.2em] text-white/80 hover:text-white sm:left-8' : 'inline-flex min-h-11 items-center text-sm text-black/60 hover:text-black'}>← Back to projects</Link>
+          {isSumEste && <SumEsteShowcase title={project.title} description={project.description} badge={project.badge} year={project.year} githubUrl={project.githubUrl} />}
           {isSumEste ? (
-            <section className="relative min-h-screen overflow-hidden bg-[#061334] text-white">
+            <section className="hidden">
               <Image src="/images/projects/sumeste-portal/sumeste-team-4k.jpg" alt="Four SumEste Portal project members holding their user manuals" fill priority quality={100} unoptimized className="object-cover opacity-90" />
               <div className="absolute inset-0 bg-gradient-to-r from-[#061334]/55 via-[#061334]/20 to-[#061334]/5" />
               <div className="relative z-10 grid min-h-screen items-center gap-12 px-6 pb-12 pt-24 sm:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:px-16 lg:pb-16 lg:pt-16">
