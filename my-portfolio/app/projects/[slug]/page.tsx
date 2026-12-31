@@ -8,6 +8,7 @@ import ProjectImage from '@/components/ProjectImage';
 import ProjectLinks from '@/components/ProjectLinks';
 import ProjectGallery from '@/components/ProjectGallery';
 import SumEsteShowcase from '@/components/SumEsteShowcase';
+import ProjectShowcase from '@/components/ProjectShowcase';
 import { projectScreenshots } from '@/lib/projectScreenshots';
 import { projects } from '@/lib/data';
 
@@ -30,6 +31,14 @@ export default async function ProjectPage({ params }: Props) {
   const project = projects.find((entry) => entry.id === slug);
   if (!project) notFound();
   const isSumEste = project.id === 'sumeste-portal';
+
+  if (!isSumEste) {
+    return (
+      <main id="main-content" className="min-h-screen bg-white text-black">
+        <ProjectShowcase project={project} screenshots={projectScreenshots[project.id] || []} />
+      </main>
+    );
+  }
 
   return (
     <>
