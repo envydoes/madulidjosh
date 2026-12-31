@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { AnimatePresence, motion } from 'framer-motion';
 
 const screenshots = Array.from({ length: 54 }, (_, index) => {
   const number = String(index + 1).padStart(2, '0');
@@ -21,11 +22,18 @@ type Props = {
 
 export default function SumEsteShowcase({ title, description, badge, year, githubUrl }: Props) {
   const [active, setActive] = useState(0);
+  const mainPreviewRef = useRef<HTMLDivElement>(null);
+  const thumbnailRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const screenshot = screenshots[active];
+
+  useEffect(() => {
+    mainPreviewRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    thumbnailRefs.current[active]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [active]);
 
   return (
     <section className="relative min-h-screen overflow-hidden bg-[#061334] text-white">
-      <Image src="/images/projects/sumeste-portal/sumeste-presentation-4k.jpg" alt="SumEste Portal presentation" fill priority quality={100} unoptimized className="object-cover" />
+      <Image src="/images/projects/sumeste-portal/sumeste-presentation-cropped-4k.jpg" alt="SumEste Portal presentation with the project team" fill priority quality={100} unoptimized className="object-cover" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/50 to-black/45" />
       <div className="relative z-10 grid min-h-screen items-center gap-12 px-6 pb-12 pt-24 sm:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:px-16 lg:pb-16 lg:pt-16">
         <div className="order-2 max-w-xl self-center lg:order-2">
@@ -39,12 +47,22 @@ export default function SumEsteShowcase({ title, description, badge, year, githu
         </div>
 
         <div className="order-1 w-full max-w-[min(52vw,780px)] self-center lg:order-1 lg:pr-4">
-          <div className="sumeste-screenshot-scroll max-h-[64vh] overflow-y-auto overscroll-contain">
-            <Image src={screenshot.src} alt={`SumEste Portal user manual screenshot ${screenshot.number}`} width={1910} height={872} priority={active === 0} loading={active === 0 ? 'eager' : 'lazy'} className="h-auto w-full object-cover" />
+          <div ref={mainPreviewRef} className="sumeste-screenshot-scroll max-h-[64vh] overflow-y-auto overscroll-contain scroll-smooth">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={screenshot.number}
+                initial={{ opacity: 0, y: 28, scale: 0.985 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -18, scale: 0.985 }}
+                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Image src={screenshot.src} alt={`SumEste Portal user manual screenshot ${screenshot.number}`} width={1910} height={872} priority={active === 0} loading={active === 0 ? 'eager' : 'lazy'} className="h-auto w-full object-cover" />
+              </motion.div>
+            </AnimatePresence>
           </div>
           <div data-lenis-prevent className="sumeste-screenshot-scroll mt-3 grid max-h-24 grid-cols-4 gap-2 overflow-y-auto lg:absolute lg:right-6 lg:top-1/2 lg:z-20 lg:mt-0 lg:max-h-[72vh] lg:w-16 lg:-translate-y-1/2 lg:grid-cols-1 lg:gap-3 lg:pr-1">
             {screenshots.map((item) => (
-              <button key={item.number} type="button" onClick={() => setActive(item.number - 1)} aria-label={`Show screenshot ${item.number}`} aria-current={active === item.number - 1 ? 'true' : undefined} className={`block transition ${active === item.number - 1 ? 'opacity-100' : 'opacity-75 hover:opacity-100'}`}>
+              <button ref={(element) => { thumbnailRefs.current[item.number - 1] = element; }} key={item.number} type="button" onClick={() => setActive(item.number - 1)} aria-label={`Show screenshot ${item.number}`} aria-current={active === item.number - 1 ? 'true' : undefined} className={`block transition duration-300 ${active === item.number - 1 ? 'scale-105 opacity-100' : 'opacity-75 hover:scale-105 hover:opacity-100'}`}>
                 <Image src={item.src} alt="" width={1910} height={872} loading="lazy" className={`aspect-video rounded-sm border object-cover ${active === item.number - 1 ? 'border-emerald-300' : 'border-white/30'}`} />
               </button>
             ))}
