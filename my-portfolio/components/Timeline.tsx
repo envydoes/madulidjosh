@@ -1,8 +1,15 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { timeline } from '@/lib/data';
 import Reveal from './Reveal';
+
+const bploPhotos = [
+  { src: '/images/bplo/bplo-team.jpg', alt: 'BPLO team photo with office staff and student interns', caption: 'BPLO team', className: 'sm:col-span-2 aspect-[16/8]' },
+  { src: '/images/bplo/bplo-assistance.png', alt: 'Assisting with business permit documents at the BPLO office', caption: 'Permit assistance', className: 'aspect-[4/5]' },
+  { src: '/images/bplo/bplo-data-entry.png', alt: 'Encoding business permit records on an office computer', caption: 'Records encoding', className: 'aspect-[4/5]' },
+];
 
 export default function Timeline() {
   return (
@@ -42,10 +49,27 @@ export default function Timeline() {
         ))}
       </div>
       <Reveal direction="right" delay={0.12} className="border-t border-black/10 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-        <h3 className="text-xl font-semibold text-black">Accomplishments</h3>
+        <span className="text-xs uppercase tracking-[0.2em] text-black/40">Field notes</span>
+        <h3 className="mt-3 text-xl font-semibold text-black">BPLO in practice</h3>
         <ul className="mt-6 space-y-5 text-sm leading-relaxed text-black/65">
           <li><p className="font-semibold text-black">Dean’s Lister</p><p className="mt-1">1st and 2nd semesters, 2023–2024</p><p>1st semester, 2025</p></li>
         </ul>
+        <div className="mt-8 grid grid-cols-2 gap-3">
+          {bploPhotos.map((photo, index) => (
+            <figure key={photo.src} className={`group relative overflow-hidden rounded-2xl border border-black/10 bg-neutral-100 ${photo.className}`}>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes={index === 0 ? '(min-width: 1024px) 480px, 100vw' : '(min-width: 1024px) 240px, 50vw'}
+                className="object-cover transition duration-500 group-hover:scale-105"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent px-3 pb-3 pt-8 text-xs font-medium text-white">
+                {photo.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </Reveal>
       </div>
     </section>
