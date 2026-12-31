@@ -32,15 +32,15 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <Nav />
-      <main id="main-content" className="bg-white px-5 pb-20 pt-28 text-black sm:px-6 md:px-16 md:pt-36">
-        <article className="mx-auto max-w-6xl">
-          <Link href="/#projects" className="inline-flex min-h-11 items-center text-sm text-black/60 hover:text-black">← Back to projects</Link>
+      {!isSumEste && <Nav />}
+      <main id="main-content" className={isSumEste ? 'min-h-screen bg-[#061334] text-white' : 'bg-white px-5 pb-20 pt-28 text-black sm:px-6 md:px-16 md:pt-36'}>
+        <article className={isSumEste ? 'relative' : 'mx-auto max-w-6xl'}>
+          <Link href="/#projects" className={isSumEste ? 'absolute left-5 top-4 z-30 inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[0.2em] text-white/80 hover:text-white sm:left-8' : 'inline-flex min-h-11 items-center text-sm text-black/60 hover:text-black'}>← Back to projects</Link>
           {isSumEste ? (
-            <section className="relative mt-8 min-h-[680px] overflow-hidden rounded-[2rem] bg-[#061334] text-white">
+            <section className="relative min-h-screen overflow-hidden bg-[#061334] text-white">
               <Image src="/images/projects/sumeste-portal/sumeste-team.jpg" alt="Four SumEste Portal project members holding their user manuals" fill priority className="object-cover opacity-55" />
               <div className="absolute inset-0 bg-gradient-to-r from-[#061334]/95 via-[#061334]/65 to-[#061334]/25" />
-              <div className="relative z-10 grid min-h-[680px] items-end gap-10 p-7 sm:p-10 lg:grid-cols-[1.35fr_0.65fr] lg:p-14">
+              <div className="relative z-10 grid min-h-screen items-end gap-10 p-7 pt-24 sm:p-10 sm:pt-24 lg:grid-cols-[1.35fr_0.65fr] lg:p-14">
                 <div className="order-2 max-w-xl self-end lg:order-2">
                   <p className="text-xs uppercase tracking-[0.25em] text-emerald-300">{project.badge} · {project.year}</p>
                   <h1 className="mt-5 text-5xl font-bold uppercase leading-[0.92] tracking-tight sm:text-7xl">{project.title}</h1>
@@ -79,6 +79,7 @@ export default async function ProjectPage({ params }: Props) {
             </>
           )}
 
+          {!isSumEste && <>
           <div className="grid gap-10 md:grid-cols-2 md:gap-16">
             <section aria-labelledby="objectives-heading">
               <h2 id="objectives-heading" className="text-2xl font-bold">Objectives</h2>
@@ -98,9 +99,10 @@ export default async function ProjectPage({ params }: Props) {
 
           <ProjectGallery title={project.title} screenshots={projectScreenshots[project.id] || []} portrait={project.id === 'atom-ai-design'} />
           <div className="mt-12"><Link href="/#contact" className="inline-flex rounded-full bg-black px-6 py-3 text-sm text-white hover:bg-black/80">Get in touch ↗</Link></div>
+          </>}
         </article>
       </main>
-      <Footer />
+      {!isSumEste && <Footer />}
     </>
   );
 }
