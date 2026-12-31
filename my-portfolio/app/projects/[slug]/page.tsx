@@ -40,22 +40,22 @@ export default async function ProjectPage({ params }: Props) {
             <section className="relative min-h-screen overflow-hidden bg-[#061334] text-white">
               <Image src="/images/projects/sumeste-portal/sumeste-team.jpg" alt="Four SumEste Portal project members holding their user manuals" fill priority className="object-cover opacity-55" />
               <div className="absolute inset-0 bg-gradient-to-r from-[#061334]/95 via-[#061334]/65 to-[#061334]/25" />
-              <div className="relative z-10 grid min-h-screen items-end gap-10 p-7 pt-24 sm:p-10 sm:pt-24 lg:grid-cols-[1.35fr_0.65fr] lg:p-14">
-                <div className="order-2 max-w-xl self-end lg:order-2">
+              <div className="relative z-10 grid min-h-screen items-center gap-12 px-6 pb-12 pt-24 sm:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:px-16 lg:pb-16 lg:pt-16">
+                <div className="order-2 max-w-xl self-center lg:order-2">
                   <p className="text-xs uppercase tracking-[0.25em] text-emerald-300">{project.badge} · {project.year}</p>
-                  <h1 className="mt-5 text-5xl font-bold uppercase leading-[0.92] tracking-tight sm:text-7xl">{project.title}</h1>
-                  <p className="mt-6 max-w-lg text-sm leading-relaxed text-white/75 sm:text-base">{project.description}</p>
-                  <div className="mt-8 flex flex-wrap gap-3">
+                  <h1 className="mt-5 text-[clamp(3.5rem,6vw,6.75rem)] font-light uppercase leading-[0.82] tracking-[-0.06em]">{project.title}</h1>
+                  <p className="mt-8 max-w-lg text-sm leading-relaxed text-white/75 sm:text-base">{project.description}</p>
+                  <div className="mt-7 flex flex-wrap gap-3">
                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full border border-white/35 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white hover:text-[#071433]">Source code ↗</a>
                     <span className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-5 py-2.5 text-sm text-white/60">Live demo offline</span>
                   </div>
                 </div>
-                <div className="relative order-1 self-end lg:order-1 lg:pr-4">
+                <div className="relative order-1 w-full max-w-[min(52vw,780px)] self-center lg:order-1 lg:pr-4">
                   <div className="overflow-hidden rounded-2xl border border-white/30 bg-white/10 p-2 shadow-2xl backdrop-blur-sm">
                     <Image src="/images/projects/sumeste-portal/manual-01.png" alt="SumEste Portal landing page from the user manual" width={1910} height={872} className="h-auto w-full rounded-xl object-cover" />
                   </div>
-                  <div className="mt-3 grid grid-cols-4 gap-2 lg:absolute lg:right-[-5.5rem] lg:top-0 lg:mt-0 lg:w-16 lg:grid-cols-1">
-                    {[2, 3, 4, 5].map((number) => <Image key={number} src={`/images/projects/sumeste-portal/manual-${String(number).padStart(2, '0')}.png`} alt={`SumEste Portal user manual screenshot ${number}`} width={1910} height={872} className="aspect-video rounded-lg border border-white/20 object-cover opacity-80" />)}
+                  <div className="mt-3 grid max-h-24 grid-cols-4 gap-2 overflow-y-auto lg:absolute lg:right-[-5.5rem] lg:top-1/2 lg:z-20 lg:mt-0 lg:max-h-[72vh] lg:w-16 lg:-translate-y-1/2 lg:grid-cols-1 lg:gap-3 lg:pr-1">
+                    {Array.from({ length: 54 }, (_, index) => index + 1).map((number) => <a key={number} href={`/images/projects/sumeste-portal/manual-${String(number).padStart(2, '0')}.png`} target="_blank" rel="noopener noreferrer" className="block opacity-75 transition hover:opacity-100"><Image src={`/images/projects/sumeste-portal/manual-${String(number).padStart(2, '0')}.png`} alt={`SumEste Portal user manual screenshot ${number}`} width={1910} height={872} loading="lazy" className="aspect-video rounded-sm border border-white/30 object-cover" /></a>)}
                   </div>
                 </div>
               </div>
