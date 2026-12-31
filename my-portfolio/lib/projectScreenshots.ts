@@ -1,5 +1,14 @@
 export type ProjectScreenshot = { src: string; title: string; alt: string };
 
+const sumesteManualScreenshots: ProjectScreenshot[] = Array.from({ length: 54 }, (_, index) => {
+  const number = String(index + 1).padStart(2, '0');
+  return {
+    src: `/images/projects/sumeste-portal/manual-${number}.png`,
+    title: `User manual screenshot ${index + 1}`,
+    alt: `SumEste Portal interface screenshot from the user manual, image ${index + 1}.`,
+  };
+});
+
 // Real project captures and original ATOM AI Figma frame exports.
 export const projectScreenshots: Record<string, ProjectScreenshot[]> = {
   "lanello-heights": [
@@ -42,21 +51,7 @@ export const projectScreenshots: Record<string, ProjectScreenshot[]> = {
     }
   ],
   "sumeste-portal": [
-    {
-      "src": "/images/projects/sumeste-portal-1.png",
-      "title": "Barangay hall carousel",
-      "alt": "SumEste Portal guest landing page showing the third carousel photo of the Sumacab Este barangay hall."
-    },
-    {
-      "src": "/images/projects/sumeste-portal-admin-dashboard.jpg",
-      "title": "Admin dashboard \u00b7 demo data",
-      "alt": "SumEste admin dashboard with navigation, summary cards, charts, and three clearly labelled sample accounts in an isolated demo database."
-    },
-    {
-      "src": "/images/projects/sumeste-portal-resident-panel.jpg",
-      "title": "Resident services \u00b7 demo data",
-      "alt": "SumEste resident panel with beneficiary applications, document requests, equipment borrowing, and an empty demo request history."
-    },
+    ...sumesteManualScreenshots,
   ],
   "aurora": [
     {

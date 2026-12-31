@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -27,6 +28,7 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = projects.find((entry) => entry.id === slug);
   if (!project) notFound();
+  const isSumEste = project.id === 'sumeste-portal';
 
   return (
     <>
@@ -34,6 +36,32 @@ export default async function ProjectPage({ params }: Props) {
       <main id="main-content" className="bg-white px-5 pb-20 pt-28 text-black sm:px-6 md:px-16 md:pt-36">
         <article className="mx-auto max-w-6xl">
           <Link href="/#projects" className="inline-flex min-h-11 items-center text-sm text-black/60 hover:text-black">← Back to projects</Link>
+          {isSumEste ? (
+            <section className="relative mt-8 min-h-[680px] overflow-hidden rounded-[2rem] bg-[#061334] text-white">
+              <Image src="/images/projects/sumeste-portal/sumeste-team.jpg" alt="Four SumEste Portal project members holding their user manuals" fill priority className="object-cover opacity-55" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#061334]/95 via-[#061334]/65 to-[#061334]/25" />
+              <div className="relative z-10 grid min-h-[680px] items-end gap-10 p-7 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:p-14">
+                <div className="max-w-xl self-end">
+                  <p className="text-xs uppercase tracking-[0.25em] text-emerald-300">{project.badge} · {project.year}</p>
+                  <h1 className="mt-5 text-5xl font-bold uppercase leading-[0.92] tracking-tight sm:text-7xl">{project.title}</h1>
+                  <p className="mt-6 max-w-lg text-sm leading-relaxed text-white/75 sm:text-base">{project.description}</p>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full border border-white/35 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white hover:text-[#071433]">Source code ↗</a>
+                    <span className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-5 py-2.5 text-sm text-white/60">Live demo offline</span>
+                  </div>
+                </div>
+                <div className="relative self-end lg:pb-2">
+                  <div className="overflow-hidden rounded-2xl border border-white/30 bg-white/10 p-2 shadow-2xl backdrop-blur-sm">
+                    <Image src="/images/projects/sumeste-portal/manual-01.png" alt="SumEste Portal landing page from the user manual" width={1910} height={872} className="h-auto w-full rounded-xl object-cover" />
+                  </div>
+                  <div className="mt-3 grid grid-cols-4 gap-2">
+                    {[2, 3, 4, 5].map((number) => <Image key={number} src={`/images/projects/sumeste-portal/manual-${String(number).padStart(2, '0')}.png`} alt={`SumEste Portal user manual screenshot ${number}`} width={1910} height={872} className="aspect-video rounded-lg border border-white/20 object-cover opacity-80" />)}
+                  </div>
+                </div>
+              </div>
+            </section>
+          ) : (
+            <>
           <header className="mt-8 grid items-start gap-8 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-black/50">{project.badge} · {project.year}</p>
@@ -48,6 +76,8 @@ export default async function ProjectPage({ params }: Props) {
           <div className="my-12 aspect-video overflow-hidden rounded-2xl border border-black/10 bg-neutral-50">
             <ProjectImage src={project.image} alt={project.imageAlt} contain={project.imageFit === 'contain'} priority />
           </div>
+            </>
+          )}
 
           <div className="grid gap-10 md:grid-cols-2 md:gap-16">
             <section aria-labelledby="objectives-heading">
