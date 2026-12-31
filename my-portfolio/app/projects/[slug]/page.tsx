@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: Props) {
           <Link href="/#projects" className={isSumEste ? 'absolute left-5 top-4 z-30 inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[0.2em] text-white/80 hover:text-white sm:left-8' : 'inline-flex min-h-11 items-center text-sm text-black/60 hover:text-black'}>← Back to projects</Link>
           {isSumEste ? (
             <section className="relative min-h-screen overflow-hidden bg-[#061334] text-white">
-              <Image src="/images/projects/sumeste-portal/sumeste-team.jpg" alt="Four SumEste Portal project members holding their user manuals" fill priority className="object-cover opacity-55" />
+              <Image src="/images/projects/sumeste-portal/sumeste-team-hd.jpg" alt="Four SumEste Portal project members holding their user manuals" fill priority className="object-cover opacity-55" />
               <div className="absolute inset-0 bg-gradient-to-r from-[#061334]/95 via-[#061334]/65 to-[#061334]/25" />
               <div className="relative z-10 grid min-h-screen items-center gap-12 px-6 pb-12 pt-24 sm:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:px-16 lg:pb-16 lg:pt-16">
                 <div className="order-2 max-w-xl self-center lg:order-2">
