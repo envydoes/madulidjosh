@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { timeline } from '@/lib/data';
 import Reveal from './Reveal';
@@ -19,42 +18,25 @@ export default function Timeline() {
         <h2 className="text-3xl md:text-4xl font-bold text-black mt-3">Experience &amp; Accomplishments</h2>
       </Reveal>
 
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:gap-16">
-      <div className="relative border-l border-black/10 pl-7 sm:pl-8">
-        {timeline.map((t, i) => (
-          <motion.div
-            key={t.title}
-            initial={{
-              opacity: 0,
-              x: i % 2 === 0 ? -28 : 28,
-              y: 16,
-              rotate: i % 2 === 0 ? -1 : 1,
-              scale: 0.985,
-            }}
-            whileInView={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 }}
-            viewport={{ once: false, amount: 0.12, margin: '0px 0px -32px 0px' }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: i * 0.1 }}
-            className="relative mb-12 last:mb-0"
-          >
-            <span className="absolute -left-[36px] top-1 h-3 w-3 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.7)] sm:-left-[41px]" />
+      <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+      <div className="space-y-12">
+        {timeline.map((t) => (
+          <div key={t.title} className="min-h-[190px]">
             <span className="text-xs uppercase tracking-wide text-emerald-400">{t.year}</span>
-            <h3 className="text-xl font-semibold text-black mt-1 mb-2">{t.title}</h3>
-            {t.description && <p className="text-black/60 text-sm leading-relaxed max-w-2xl">{t.description}</p>}
+            <h3 className="mt-2 mb-3 text-xl font-semibold text-black">{t.title}</h3>
+            {t.description && <p className="max-w-2xl text-sm leading-relaxed text-black/60">{t.description}</p>}
             {t.highlights && (
               <ul className="mt-4 list-disc space-y-3 pl-4 text-sm leading-relaxed text-black/60">
                 {t.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
               </ul>
             )}
-          </motion.div>
+          </div>
         ))}
       </div>
       <Reveal direction="right" delay={0.12} className="border-t border-black/10 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
         <span className="text-xs uppercase tracking-[0.2em] text-black/40">Field notes</span>
         <h3 className="mt-3 text-xl font-semibold text-black">BPLO in practice</h3>
-        <ul className="mt-6 space-y-5 text-sm leading-relaxed text-black/65">
-          <li><p className="font-semibold text-black">Dean’s Lister</p><p className="mt-1">1st and 2nd semesters, 2023–2024</p><p>1st semester, 2025</p></li>
-        </ul>
-        <div className="mt-8 grid grid-cols-2 gap-3">
+        <div className="mt-7 grid grid-cols-2 gap-3">
           {bploPhotos.map((photo, index) => (
             <figure key={photo.src} className={`group relative overflow-hidden rounded-2xl border border-black/10 bg-neutral-100 ${photo.className}`}>
               <Image
