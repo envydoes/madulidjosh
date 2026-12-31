@@ -51,14 +51,14 @@ export default async function ProjectPage({ params }: Props) {
                   </div>
                 </div>
                 <div className="order-1 w-full max-w-[min(52vw,780px)] self-center lg:order-1 lg:pr-4">
-                  <div className="sumeste-screenshot-scroll max-h-[64vh] overflow-y-auto">
+                  <div data-lenis-prevent className="sumeste-screenshot-scroll max-h-[64vh] overflow-y-auto overscroll-contain">
                     {Array.from({ length: 54 }, (_, index) => index + 1).map((number) => (
                       <figure key={number} id={`manual-${number}`} className="mb-3 scroll-mt-8 last:mb-0">
                         <Image src={`/images/projects/sumeste-portal/manual-${String(number).padStart(2, '0')}.png`} alt={`SumEste Portal user manual screenshot ${number}`} width={1910} height={872} loading={number === 1 ? 'eager' : 'lazy'} className="h-auto w-full object-cover" />
                       </figure>
                     ))}
                   </div>
-                  <div className="mt-3 grid max-h-24 grid-cols-4 gap-2 overflow-y-auto lg:absolute lg:right-6 lg:top-1/2 lg:z-20 lg:mt-0 lg:max-h-[72vh] lg:w-16 lg:-translate-y-1/2 lg:grid-cols-1 lg:gap-3 lg:pr-1">
+                  <div data-lenis-prevent className="sumeste-screenshot-scroll mt-3 grid max-h-24 grid-cols-4 gap-2 overflow-y-auto lg:absolute lg:right-6 lg:top-1/2 lg:z-20 lg:mt-0 lg:max-h-[72vh] lg:w-16 lg:-translate-y-1/2 lg:grid-cols-1 lg:gap-3 lg:pr-1">
                     {Array.from({ length: 54 }, (_, index) => index + 1).map((number) => <a key={number} href={`#manual-${number}`} className="block opacity-75 transition hover:opacity-100"><Image src={`/images/projects/sumeste-portal/manual-${String(number).padStart(2, '0')}.png`} alt={`Jump to SumEste Portal user manual screenshot ${number}`} width={1910} height={872} loading="lazy" className="aspect-video rounded-sm border border-white/30 object-cover" /></a>)}
                   </div>
                 </div>
